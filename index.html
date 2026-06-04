@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurelia Hotels — Simulador Japón 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #0a0f1e;
+  color: #fff;
+  min-height: 100vh;
+  padding: 48px 48px 64px;
+  transition: background .25s, color .25s;
+}
+body.light {
+  background: #ffffff;
+  color: #0a0f1e;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 56px;
+}
+.wordmark {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c8a84b;
+}
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+.mode-dot {
+  width: 36px; height: 20px;
+  border-radius: 10px;
+  background: #1e2840;
+  position: relative;
+  transition: background .25s;
+}
+body.light .mode-dot { background: #e2e2e2; }
+.mode-dot::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #c8a84b;
+  top: 3px; left: 3px;
+  transition: left .25s;
+}
+.mode-dot.on::after { left: 19px; }
+.mode-text {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #445;
+}
+body.light .mode-text { color: #aaa; }
+
+.hero { margin-bottom: 48px; }
+.hero-title {
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.hero-title strong { font-weight: 600; color: #c8a84b; }
+.hero-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: #556;
+  letter-spacing: 0.01em;
+}
+body.light .hero-sub { color: #999; }
+
+.sliders-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.scard {
+  background: #0f1628;
+  padding: 28px 28px 24px;
+  transition: background .25s;
+}
+body.light .scard { background: #f5f5f5; }
+
+.s-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #334;
+  margin-bottom: 16px;
+}
+body.light .s-eyebrow { color: #bbb; }
+
+.s-live {
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: #c8a84b;
+  margin-bottom: 20px;
+  min-height: 28px;
+  transition: color .2s;
+}
+
+.s-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.s-end {
+  font-size: 10px;
+  color: #334;
+  line-height: 1.5;
+  max-width: 44%;
+}
+body.light .s-end { color: #bbb; }
+.s-end b {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: #556;
+  margin-bottom: 1px;
+}
+body.light .s-end b { color: #999; }
+.s-end.r { text-align: right; }
+
+.track {
+  position: relative;
+  height: 2px;
+  background: #1e2840;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+body.light .track { background: #ddd; }
+.track-prog {
+  position: absolute;
+  left: 0; top: 0; height: 100%;
+  pointer-events: none;
+  transition: width .04s, background .25s;
+}
+.track-dot {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #0a0f1e;
+  border: 1.5px solid #c8a84b;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: left .04s, border-color .25s, background .25s;
+}
+body.light .track-dot { background: #fff; }
+input[type=range].ri {
+  position: absolute;
+  width: 100%; height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  top: 0; left: 0;
+  margin: 0;
+}
+
+.s-note {
+  font-size: 11px;
+  color: #334;
+  line-height: 1.65;
+  min-height: 36px;
+}
+body.light .s-note { color: #aaa; }
+
+.decision {
+  background: #0f1628;
+  transition: background .25s;
+}
+body.light .decision { background: #f5f5f5; }
+
+.dec-top {
+  display: grid;
+  grid-template-columns: 4px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 32px 32px 28px;
+  border-bottom: 1px solid #1a2236;
+  transition: border-color .25s;
+}
+body.light .dec-top { border-bottom-color: #e8e8e8; }
+
+.dec-signal {
+  height: 52px;
+  border-radius: 2px;
+  transition: background .35s;
+}
+.dec-verdict {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  transition: color .35s;
+}
+.dec-tag {
+  font-size: 12px;
+  color: #556;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+body.light .dec-tag { color: #999; }
+
+.dec-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+}
+.step {
+  padding: 24px 28px;
+  background: #0a0f1e;
+  transition: background .25s;
+}
+body.light .step { background: #fff; }
+
+.step-n {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+  transition: color .35s;
+}
+.step-t {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ccc;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+body.light .step-t { color: #111; }
+.step-d {
+  font-size: 12px;
+  color: #445;
+  line-height: 1.65;
+}
+body.light .step-d { color: #888; }
+
+.dec-logic {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 28px;
+  border-top: 1px solid #1a2236;
+  transition: border-color .25s;
+}
+body.light .dec-logic { border-top-color: #e8e8e8; }
+.logic-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #334;
+  margin-right: 4px;
+}
+body.light .logic-label { color: #ccc; }
+.lchip {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 2px;
+  letter-spacing: 0.02em;
+}
+.larrow { font-size: 13px; color: #334; }
+body.light .larrow { color: #ccc; }
+
+@media (max-width: 768px) {
+  body { padding: 32px 20px 48px; }
+  .sliders-grid { grid-template-columns: 1fr; }
+  .dec-steps { grid-template-columns: 1fr; }
+  .hero-title { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wordmark">Aurelia Hotels &amp; Resorts &nbsp;/&nbsp; Japón 2026</div>
+  <button class="mode-btn" onclick="toggleMode()" aria-label="Cambiar modo de color">
+    <div class="mode-dot" id="mdot"></div>
+    <span class="mode-text" id="mlabel">Modo oscuro</span>
+  </button>
+</div>
+
+<div class="hero">
+  <div class="hero-title">Simulador de <strong>decisión de inversión</strong></div>
+  <div class="hero-sub">Mové los tres sliders — la estrategia cambia en tiempo real</div>
+</div>
+
+<div class="sliders-grid">
+  <div class="scard">
+    <div class="s-eyebrow">Valor del yen</div>
+    <div class="s-live" id="yv">155 ¥ por dólar</div>
+    <div class="s-ends">
+      <div class="s-end"><b>Yen débil</b>Japón barato para el turista</div>
+      <div class="s-end r"><b>Yen fuerte</b>Turistas dejan de venir</div>
+    </div>
+    <div class="track">
+      <div class="track-prog" id="yp"></div>
+      <div class="track-dot" id="yd"></div>
+      <input type="range" class="ri" id="ys" min="0" max="100" value="10" step="1">
+    </div>
+    <div class="s-note" id="yn">42,7 millones de turistas en 2025 — récord histórico. El alojamiento es el primer rubro de gasto del visitante.</div>
+  </div>
+
+  <div class="scard">
+    <div class="s-eyebrow">Costo del crédito</div>
+    <div class="s-live" id="rv">0,75% anual</div>
+    <div class="s-ends">
+      <div class="s-end"><b>Crédito barato</b>Expandirse sale económico</div>
+      <div class="s-end r"><b>Crédito caro</b>La deuda destruye margen</div>
+    </div>
+    <div class="track">
+      <div class="track-prog" id="rp"></div>
+      <div class="track-dot" id="rd"></div>
+      <input type="range" class="ri" id="rs" min="0" max="100" value="15" step="1">
+    </div>
+    <div class="s-note" id="rn">Banco de Japón en 0,75% — el máximo desde 1995. Camino a tasa neutral de 1–2,5%.</div>
+  </div>
+
+  <div class="scard">
+    <div class="s-eyebrow">Turismo internacional</div>
+    <div class="s-live" id="tv">Creciendo fuerte</div>
+    <div class="s-ends">
+      <div class="s-end"><b>Boom total</b>Hoteles llenos, tarifas en máximos</div>
+      <div class="s-end r"><b>Caída sostenida</b>Ocupación bajo presión</div>
+    </div>
+    <div class="track">
+      <div class="track-prog" id="tp"></div>
+      <div class="track-dot" id="td"></div>
+      <input type="range" class="ri" id="ts" min="0" max="100" value="10" step="1">
+    </div>
+    <div class="s-note" id="tn">Ocupación lujo >80% en Kansai. RevPAR +15% en 2025. ADR de Tokio aún 50% por debajo de París.</div>
+  </div>
+</div>
+
+<div class="decision">
+  <div class="dec-top">
+    <div class="dec-signal" id="dsig"></div>
+    <div>
+      <div class="dec-verdict" id="dv">—</div>
+      <div class="dec-tag" id="dt">—</div>
+    </div>
+  </div>
+  <div class="dec-steps" id="ds"></div>
+  <div class="dec-logic" id="dl"></div>
+</div>
+
+<script>
+let light = false;
+
+function toggleMode() {
+  light = !light;
+  document.body.className = light ? 'light' : '';
+  document.getElementById('mdot').className = light ? 'mode-dot on' : 'mode-dot';
+  document.getElementById('mlabel').textContent = light ? 'Modo claro' : 'Modo oscuro';
+  render();
+}
+
+const YV = ["155 ¥ por dólar","143 ¥ por dólar","122 ¥ por dólar","93 ¥ por dólar"];
+const RV = ["0,75% anual","1,5% anual","2,5% anual","3,5% anual"];
+const TV = ["Creciendo fuerte","Estable","Enfriándose","En caída"];
+const YN = [
+  "42,7 millones de turistas en 2025 — récord histórico. El alojamiento es el primer rubro de gasto del visitante.",
+  "Japón sigue accesible para el extranjero. Turismo sólido, sin aceleración.",
+  "Japón empieza a encarecerse. El turismo masivo se resiente primero.",
+  "Yen fortísimo. Japón caro, los turistas eligen otros destinos."
+];
+const RN = [
+  "Banco de Japón en 0,75% — el máximo desde 1995. Camino a tasa neutral de 1–2,5%.",
+  "Tasas moderadas. Financiarse tiene un costo razonable.",
+  "Tasas subiendo con fuerza. Construir o comprar hoteles se encarece.",
+  "Crédito muy caro. Solo tiene sentido crecer sin deuda."
+];
+const TN = [
+  "Ocupación lujo >80% en Kansai. RevPAR +15% en 2025. ADR de Tokio aún 50% por debajo de París.",
+  "Turismo estable. Hoteles ocupados, precios sostenidos.",
+  "Señales de enfriamiento. Ocupación bajando, flexibilidad de precios necesaria.",
+  "Caída sostenida. Ocupación y tarifas bajo presión."
+];
+
+const COLS = {
+  dark:  { g:["#0d3d28","#1a9e75","#9FE1CB"], a:["#3d2800","#c8a84b","#FAC775"], r:["#3d0f0f","#c0392b","#F09595"] },
+  light: { g:["#e6f7f1","#0f6e56","#085041"], a:["#fef6e4","#8a5200","#633806"], r:["#fdf0ef","#8b1a0e","#6e1208"] }
+};
+
+function pal(s) { return light ? COLS.light[s] : COLS.dark[s]; }
+function fillCol(v) { return pal(v < 30 ? 'g' : v < 65 ? 'a' : 'r')[1]; }
+function bkt(v) { return v < 30 ? 0 : v < 55 ? 1 : v < 78 ? 2 : 3; }
+
+const D = {
+  "0-0-0":{s:'g',v:"Expandir ahora — el momento es ahora",tag:"Yen débil, crédito barato, hoteles llenos. Las tres condiciones a favor.",steps:[{t:"Contratos de gestión en Tokio",d:"Operamos hoteles de dueños locales sin comprar el edificio. Mismo upside, menos riesgo de capital."},{t:"Subir tarifas por noche",d:"Hoteles llenos y turistas dispuestos a gastar. Tokio lujo sigue 50% más barato que París — hay margen."},{t:"Cobertura cambiaria",d:"El yen puede fortalecerse cuando el Banco de Japón siga subiendo tasas. Forwards para proteger ingresos en dólares."}],l:[{t:"Yen débil",s:'g'},{a:"+"},{t:"Crédito barato",s:'g'},{a:"+"},{t:"Hoteles llenos",s:'g'},{a:"→"},{t:"Expandir",s:'g'}]},
+  "0-0-1":{s:'g',v:"Expandir — foco en el turista de alto gasto",tag:"Yen y crédito a favor. El turismo se modera, pero el lujo resiste mejor.",steps:[{t:"Tokio sí, Kioto con cuidado",d:"Tokio tiene demanda más profunda. Kioto sumó ¥10.000 por noche de impuesto al lujo en 2026."},{t:"Apostar al viajero occidental",d:"Menos dependencia de turistas chinos. Los viajeros de larga distancia gastan más y son más estables."},{t:"Cobertura cambiaria obligatoria",d:"Con tasas subiendo, el yen puede apreciarse. Forwards para proteger ingresos en dólares."}],l:[{t:"Yen débil",s:'g'},{a:"+"},{t:"Turismo moderado",s:'a'},{a:"→"},{t:"Lujo resiste",s:'g'}]},
+  "0-1-0":{s:'g',v:"Expandir — sin tomar deuda",tag:"La demanda es excelente. El crédito ya no es gratis.",steps:[{t:"Solo gestión y franquicia",d:"Con tasas subiendo, pedir prestado para construir destruye rentabilidad. Operamos edificios de terceros."},{t:"Capturar el boom de precios ahora",d:"Turismo en máximos: cobrar más por noche y capturar esa renta antes de que el ciclo cambie."},{t:"Cobertura cambiaria activa",d:"Si las tasas siguen subiendo, el yen puede fortalecerse. Protegemos ingresos con forwards."}],l:[{t:"Boom turístico",s:'g'},{a:"+"},{t:"Tasas subiendo",s:'a'},{a:"→"},{t:"Crecer sin deuda",s:'a'}]},
+  "0-1-1":{s:'a',v:"Expandir con cautela",tag:"Dos variables en contra. Crecer sí, pero despacio.",steps:[{t:"Una o dos propiedades, no más",d:"No es momento de expansión agresiva. Solo contratos con demanda ya comprobada."},{t:"Defender la ocupación",d:"Con turismo moderado, priorizar ocupación sobre tarifa. Un hotel lleno gana más que uno vacío con precio alto."},{t:"Monitorear mes a mes",d:"Si el turismo repunta o las tasas bajan, se reabre la oportunidad. Si empeoran, pausamos."}],l:[{t:"Yen débil",s:'g'},{a:"+"},{t:"Tasas al alza",s:'a'},{a:"+"},{t:"Turismo tibio",s:'a'},{a:"→"},{t:"Ir despacio",s:'a'}]},
+  "0-2-0":{s:'a',v:"Optimizar lo que tenemos",tag:"Turismo excelente, pero el crédito está muy caro.",steps:[{t:"Exprimir los 4 hoteles actuales",d:"Con turismo en boom, la prioridad es subir tarifas donde ya operamos. No necesitamos más propiedades."},{t:"Cero deuda para construir",d:"Con tasas altas, la rentabilidad de un hotel nuevo financiado con deuda no da los números."},{t:"Esperar condiciones de 2027",d:"Si el Banco de Japón frena las subas, se reabre la oportunidad de comprar activos a mejores condiciones."}],l:[{t:"Turismo en boom",s:'g'},{a:"+"},{t:"Crédito muy caro",s:'r'},{a:"→"},{t:"Optimizar sin deuda",s:'a'}]},
+  "1-0-0":{s:'a',v:"Expandir con cuidado — el yen se mueve",tag:"El turismo sigue bien pero Japón ya no está tan barato.",steps:[{t:"Solo lujo — resiste mejor",d:"Cuando Japón se encarece, el turismo masivo baja pero el viajero premium sigue viniendo."},{t:"Revisar precios",d:"Con yen más fuerte no podemos seguir subiendo tarifas. Compensar con experiencias que justifiquen el precio."},{t:"Pausar expansión agresiva",d:"Un trimestre de espera para confirmar que el turismo aguanta antes de firmar nuevos contratos."}],l:[{t:"Yen apreciándose",s:'a'},{a:"+"},{t:"Turismo sólido",s:'g'},{a:"→"},{t:"Selectivos",s:'a'}]},
+  "1-1-1":{s:'a',v:"Pausar y defender",tag:"Dos variables en contra. Preservar capital.",steps:[{t:"No abrir propiedades nuevas",d:"Con yen apreciándose y crédito caro, la ecuación no cierra. Prioridad: no perder lo ganado."},{t:"Flexibilidad de precios",d:"Japón se encarece para el turista. Mejor bajar la tarifa y tener el hotel lleno."},{t:"Pipeline listo para el próximo ciclo",d:"El yen siempre vuelve a debilitarse. Cuando pase, moverse en semanas, no en meses."}],l:[{t:"Yen subiendo",s:'a'},{a:"+"},{t:"Tasas subiendo",s:'a'},{a:"→"},{t:"Esperar",s:'a'}]},
+  "2-2-2":{s:'r',v:"Frenar toda expansión",tag:"Las tres variables en contra. No es el momento de invertir.",steps:[{t:"Detener cualquier expansión",d:"Con yen fuerte, crédito caro y turismo cayendo, abrir hoteles ahora sería apostar contra todas las tendencias."},{t:"Activos actuales valen más en USD",d:"Los hoteles que ya tenemos se revalorizaron en dólares. Evaluar si vender parte tiene sentido."},{t:"Esperar el próximo ciclo",d:"El ciclo se repite. Cuando el yen vuelva a debilitarse, se reactiva la expansión."}],l:[{t:"Yen fuerte",s:'r'},{a:"+"},{t:"Crédito caro",s:'r'},{a:"+"},{t:"Turismo cayendo",s:'r'},{a:"→"},{t:"Frenar",s:'r'}]},
+  "3-3-3":{s:'r',v:"Frenar y proteger el capital",tag:"Peor combinación posible. La base del negocio desapareció.",steps:[{t:"Cero expansión, cero deuda",d:"Yen fortísimo + crédito carísimo + turismo cayendo: el modelo no funciona en este contexto."},{t:"Evaluar desinversión parcial",d:"Con yen fuerte, los activos japoneses valen mucho en dólares. Puede ser el mejor momento para vender."},{t:"El ciclo va a volver",d:"Japón tuvo décadas de yen débil. La oportunidad de expansión va a volver. Preservar capital hasta entonces."}],l:[{t:"Triple señal negativa",s:'r'},{a:"→"},{t:"Proteger capital",s:'r'}]}
+};
+
+function getDec(y,r,t) {
+  const k = y+"-"+r+"-"+t;
+  if (D[k]) return D[k];
+  const sc = (3-y)+(3-r)+(3-t);
+  if (sc >= 7) return D["0-0-0"];
+  if (sc >= 5) return D["0-1-0"];
+  if (sc >= 3) return D["1-1-1"];
+  if (sc >= 1) return D["2-2-2"];
+  return D["3-3-3"];
+}
+
+function upSlider(pp, dp, liveId, liveArr, noteId, noteArr, val) {
+  const col = fillCol(val);
+  const pct = val + "%";
+  document.getElementById(pp).style.cssText = "width:"+pct+";background:"+col;
+  document.getElementById(dp).style.cssText = "left:"+pct+";border-color:"+col;
+  const b = bkt(val);
+  const el = document.getElementById(liveId);
+  el.textContent = liveArr[b];
+  el.style.color = col;
+  document.getElementById(noteId).textContent = noteArr[b];
+}
+
+function render() {
+  const yv = +document.getElementById("ys").value;
+  const rv = +document.getElementById("rs").value;
+  const tv = +document.getElementById("ts").value;
+
+  upSlider("yp","yd","yv",YV,"yn",YN,yv);
+  upSlider("rp","rd","rv",RV,"rn",RN,rv);
+  upSlider("tp","td","tv",TV,"tn",TN,tv);
+
+  const dec = getDec(bkt(yv), bkt(rv), bkt(tv));
+  const p = pal(dec.s);
+
+  document.getElementById("dsig").style.background = p[1];
+  document.getElementById("dv").style.color = p[2];
+  document.getElementById("dv").textContent = dec.v;
+  document.getElementById("dt").textContent = dec.tag;
+
+  document.getElementById("ds").innerHTML = dec.steps.map((s,i) =>
+    '<div class="step"><div class="step-n" style="color:'+p[1]+'">0'+(i+1)+'</div><div class="step-t">'+s.t+'</div><div class="step-d">'+s.d+'</div></div>'
+  ).join("");
+
+  document.getElementById("dl").innerHTML =
+    '<span class="logic-label">Lógica</span>' +
+    dec.l.map(function(l) {
+      if (l.a) return '<span class="larrow">'+l.a+'</span>';
+      var lp = pal(l.s);
+      return '<span class="lchip" style="background:'+lp[0]+';color:'+lp[2]+'">'+l.t+'</span>';
+    }).join("");
+}
+
+document.getElementById("ys").addEventListener("input", render);
+document.getElementById("rs").addEventListener("input", render);
+document.getElementById("ts").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
